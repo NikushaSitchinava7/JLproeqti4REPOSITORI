@@ -1,0 +1,902 @@
+@import "./reset";
+@import "./colors";
+@import "./colorslight";
+
+
+body {
+font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+padding-top: 150px;
+background-color: $backgroundcolor;
+    &.lightmode {
+    background-color: $Lbackgroundcolor;
+        &::-webkit-scrollbar {
+        width: 10px;
+        background-color: $Lprimary2;
+        }
+        &::-webkit-scrollbar-thumb {
+        border-radius: 3px;
+        background-color: $Lneutr2;
+        }
+    }
+    &::-webkit-scrollbar {
+    width: 10px;
+    background-color: $primary2;
+    }
+    &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: $neutr2;
+    }
+}
+
+header {
+width: 100%;
+height: 120px;
+position: fixed;
+top: 0px;
+border-bottom: 2px solid $secondary2;
+display: flex;
+border-bottom-left-radius: 10px;
+border-bottom-right-radius: 10px;
+background-color: $secondary1;
+padding: 0px 120px;
+justify-content: space-around;
+z-index: 7;
+align-items: center;
+box-shadow: 0px 0px 10px 10px rgba(0, 0, 21, 0.51);
+    &.lightmode {
+    border-bottom: 2px solid $Lsecondary2;
+    background-color: $Lsecondary1;
+    }
+    #logo {
+    width: 255px;
+    user-select: none;
+        &.lightmode {
+        filter: hue-rotate(50deg);
+        }
+    }
+    nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 450px;
+        button {
+        text-decoration: none;
+        font-size: 20px;
+        width: 200px;
+        height: 120px;
+        border: transparent;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 300;
+        margin-bottom: 2px;
+        background-color: $secondary1;
+        color: $neutr1;
+        outline: none;
+        transition: 0.2s ease-in-out;
+        border-bottom: 0px solid $backgroundcolor;
+        border-top: 0px solid $primary1;
+            &:hover {
+            background-color: $primary1;
+            border-bottom: 15px solid $backgroundcolor;
+            color: $neutr1;
+            }
+            &:active {
+            transition: 0.1s ease-in-out;
+            background-color: $primary2;
+            border-top: 15px solid $backgroundcolor;
+            border-bottom: 0px solid $backgroundcolor;
+            color: $neutr4;
+            }
+            &.lightmode {
+            background-color: $Lsecondary1;
+            color: $Lneutr1;
+            border-bottom: 0px solid $Lprimary1;
+            border-top: 0px solid $Lprimary1;
+                &:hover {
+                background-color: $neutr1;
+                border-bottom: 15px solid $Lprimary1;
+                color: $Lneutr1;
+                }
+                &:active {
+                transition: 0.1s ease-in-out;
+                background-color: $Lprimary2;
+                border-top: 15px solid $neutr2;
+                border-bottom: 0px solid $Lprimary1;
+                color: $Lneutr4;
+                }
+            }
+        }
+        .activeheader {
+        color: $accentcolor1;
+            &:hover {
+            background-color: $primary1;
+            border-bottom: 15px solid $backgroundcolor;
+            color: $accentcolor1;
+            }
+            &:active {
+            transition: 0.1s ease-in-out;
+            background-color: $primary2;
+            border-top: 15px solid $backgroundcolor;
+            border-bottom: 0px solid $backgroundcolor;
+            color: $accentcolor1;
+            }
+            &.lightmode {
+            background-color: $Lsecondary1;
+            color: $Laccentcolor1;
+            border-bottom: 0px solid $Lprimary1;
+            border-top: 0px solid $Lprimary1;
+                &:hover {
+                background-color: $neutr1;
+                border-bottom: 15px solid $Lprimary1;
+                color: $Laccentcolor1;
+                }
+                &:active {
+                transition: 0.1s ease-in-out;
+                background-color: $Lprimary2;
+                border-top: 15px solid $neutr2;
+                border-bottom: 0px solid $Lprimary1;
+                color: $Laccentcolor1;
+                }
+            }
+        }
+    }
+    .searchinput {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.275);
+    transition: 0.3s ease-in-out;
+    border-radius: 10px;
+    position: relative;
+        .search {
+        width: 100%;
+        height: 60px;
+        padding-right: 75px;
+        border: none;
+        background-color: $secondary1;
+        border-top: 1px solid $secondary2;
+        outline: none;
+        border-radius: 10px;
+        padding-left: 25px;
+        border-bottom: 1px solid $primary2;
+        font-size: 20px;
+        font-family: $fontfamilysystem;
+        font-weight: 300;
+        color: $neutr1;
+        transition: 0.3s ease-in-out;
+            &:focus {
+            box-shadow: 0px 0px 0px 2px rgba(248, 247, 247, 0.635);
+            }
+            &.lightmode {
+            background-color: $Lsecondary1;
+            border-top: 1px solid $Lsecondary2;
+            border-bottom: 1px solid $Lprimary2;
+            color: $Lneutr4;
+                 &:focus {
+                box-shadow: 0px 0px 0px 2px rgba(0, 0, 0, 0.635);
+                background-color: $Lbackgroundcolor;
+                }
+            }
+            &::placeholder {
+            color: $neutr4;
+            }
+        }
+        i {
+        font-size: 20px;
+        color: white;
+        position: absolute;
+        right: 35px;
+        cursor: pointer;
+            &.lightmode {
+            color: $Lneutr5;
+            }
+        }
+    }
+    .lightdarkbtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    color: $neutr1;
+    cursor: pointer;
+        &.lightmode {
+        color: $Lneutr5;
+        }
+    }
+}
+
+.formashuashidzma {
+opacity: 100%;
+position: fixed;
+width: 100%;
+height: 94%;
+top: 93px;
+left: 0px;
+display: flex;
+justify-content: center;
+z-index: 5;
+align-items: center;
+transition: 0.5s ease-in-out;
+    &.formahide {
+    left: -2800px;
+    }
+    .forma {
+    background-color: $primary2;
+    width: 100%;
+    min-height: 94%;
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow-y: auto;
+    transition: 0.3s;
+    color: $neutr1;
+                &.lightmode {
+                background-color: $Lprimary2;
+                border-top: 2px solid $Lsecondary2;
+                border-bottom: 5px solid $Lprimary3;
+                }
+                h1{
+                font-size: 25px;
+                font-weight: 300;
+                }
+                input {
+                width: 100%;
+                height: 50px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 25px;
+                padding-right: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &::placeholder {
+                    color: $neutr4;
+                    width: 100%;
+                    padding-bottom: 5px;
+                    }
+                    &.hidec {
+                    display: none;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid $accentcolor2;
+                        }
+                    }
+                }
+                select {
+                width: 100%;
+                height: 50px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 25px;
+                padding-right: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid $accentcolor2;
+                        }
+                    }
+                    
+                }
+                textarea {
+                width: 100%;
+                height: 120px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding: 20px;
+                margin-bottom: 8px;
+                margin-top: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &::-webkit-scrollbar {
+                    width: 7px;
+                    background-color: $primary2;
+                    }
+                    &::-webkit-scrollbar-thumb {
+                    border-radius: 5px;
+                    cursor: pointer;
+                    background-color: $neutr2;
+                    }
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &.hidec {
+                    display: none;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        }
+                    }
+                }
+                button {
+                width: 100%;
+                height: 60px;
+                border: none;
+                background-color: $neutr2;
+                border-top: 2px solid $neutr1;
+                border-bottom: 2px solid $neutr4;
+                color: $neutr3;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 15px;
+                padding-right: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                transition: 0.11s ease-in-out;
+                font-size: 20px;
+                font-weight: 300;
+                font-family: $fontfamilysystem;
+                    &:active {
+                    background-color: $neutr5;
+                    border-top: 15px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    color: $neutr1;
+                    }
+                }      
+    }
+}
+section {
+width: 100%;
+    .cardContainer {
+    width: 100%;
+    min-height: 515px;
+    margin-top: 550px;
+    padding: 30px;
+    padding-top: 170px;
+    background-color: $secondary1;
+    border-top: 2px solid $secondary2;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(750px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease-in-out;
+    position: relative;    
+        .FiltersDiv {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: absolute;
+        left: 0px;
+        top: 25px;
+        padding: 0px 35px;
+        gap: 20px;
+            .samestylebtn {
+                width: 100%;
+                height: 60px;
+                border: none;
+                background-color: $neutr2;
+                border-top: 2px solid $neutr1;
+                border-bottom: 2px solid $neutr4;
+                color: $neutr3;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 15px;
+                padding-right: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                transition: 0.11s ease-in-out;
+                font-size: 20px;
+                font-weight: 300;
+                font-family: $fontfamilysystem;
+            }   
+        }
+        &.lightmode {
+        background-color: $Lsecondary1;
+        border-top: 2px solid $Lsecondary2;
+        }
+        .form {
+        width: 100%;
+        border-radius: 15px;
+            .formacard {
+            background-color: $primary2;
+            border-radius: 15px;
+            border-top: 2px solid $secondary2;
+            border-bottom: 5px solid $primary3;
+            width: 100%;
+            padding: 30px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0px 0px 15px 1px rgba(0, 3, 22, 0.748);
+                .favouritedv{
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                color: red;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: absolute;
+                cursor: pointer;
+                left: 49px;
+                top: 45px;
+                transition: 0.2s;
+                    &:active {
+                    transform: scale(0.8);
+                    }
+                }
+                &.lightmode {
+                background-color: $Lprimary2;
+                border-top: 2px solid $Lsecondary2;
+                border-bottom: 5px solid $Lprimary3;
+                }
+                .imgfix {
+                width: 100%;
+                height: 550px;
+                margin-bottom: 15px;
+                object-fit: cover;
+                object-position: center;
+                }
+                .inp {
+                width: 100%;
+                height: 50px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 25px;
+                padding-right: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &::placeholder {
+                    color: $neutr4;
+                    width: 100%;
+                    padding-bottom: 5px;
+                    border-bottom: 1px solid $accentcolor2;
+                    }
+                    &.hidec {
+                    display: none;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid $accentcolor2;
+                        }
+                    }
+                }
+                select {
+                width: 100%;
+                height: 50px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding-left: 25px;
+                padding-right: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid $accentcolor2;
+                        }
+                    }
+                }
+                textarea {
+                width: 100%;
+                height: 120px;
+                border: none;
+                background-color: $secondary1;
+                border-top: 2px solid $secondary2;
+                border-bottom: 2px solid $primary1;
+                border-radius: 5px;
+                outline: none;
+                padding: 20px;
+                margin-bottom: 8px;
+                margin-top: 8px;
+                font-family: $fontfamilysystem;
+                font-weight: 300;
+                color: white;
+                font-size: 17px;
+                transition: 0.2s ease-in-out;
+                    &::-webkit-scrollbar {
+                    width: 7px;
+                    background-color: $primary2;
+                    }
+                    &::-webkit-scrollbar-thumb {
+                    border-radius: 5px;
+                    cursor: pointer;
+                    background-color: $neutr2;
+                    }
+                    &:hover {
+                    background-color: $secondary2;
+                    border-top: 2px solid $neutr4;
+                    border-bottom: 2px solid $neutr4;
+                    }
+                    &.hidec {
+                    display: none;
+                    }
+                    &:focus {
+                    border-bottom: 3px solid $accentcolor1;
+                    }
+                    &.lightmode {
+                    background-color: $Lsecondary1;
+                    border-top: 2px solid $Lsecondary2;
+                    border-bottom: 2px solid $Lprimary1;
+                    color: $Lneutr4;
+                        &:hover {
+                        background-color: $Lprimary2;
+                        border-top: 2px solid $Lprimary3;
+                        border-bottom: 2px solid $Lprimary3;
+                        }
+                        &:focus {
+                        border-bottom: 3px solid $Laccentcolor1;
+                        }
+                        &::placeholder {
+                        color: $Lneutr2;
+                        width: 100%;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid $accentcolor2;
+                        }
+                    }
+                }
+                div {
+                width: 100%;
+                display: flex;
+                gap: 10px;
+                    button {
+                    width: 100%;
+                    height: 60px;
+                    border: none;
+                    background-color: $neutr2;
+                    border-top: 2px solid $neutr1;
+                    border-bottom: 2px solid $neutr4;
+                    color: $neutr3;
+                    border-radius: 5px;
+                    outline: none;
+                    padding-left: 15px;
+                    padding-right: 15px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    cursor: pointer;
+                    transition: 0.11s ease-in-out;
+                    font-size: 20px;
+                    font-weight: 300;
+                    font-family: $fontfamilysystem;
+                        &:active {
+                        background-color: $neutr5;
+                        border-top: 15px solid $neutr4;
+                        border-bottom: 2px solid $neutr4;
+                        color: $neutr1;
+                        }
+                    } 
+                }
+            }
+            .closeViewBtn{
+            width: 100%;
+            height: 30px;
+            background-color: white;
+            border: none;
+            border-radius: 10px;
+            }
+            .deleteDiv{
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(2, 6, 31, 0.804);
+                fieldset{
+                width: 50%;
+                height: 150px;
+                background-color: rgba(91, 12, 53, 0.474);
+                border: 2px solid $accentcolor2;
+                text-align: center;
+                padding: 20px 10px 20px 20px;
+                border-radius: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                box-shadow: 0px 0px 10px 5px rgba(231, 12, 12, 0.205);
+                padding-left: 55px;
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                    legend {
+                    font-size: 25px;
+                    color:  $accentcolor2;
+                    font-weight: 300;
+                    }
+                    button{
+                    width: 100%;
+                    border: none;
+                    height: 50px;
+                    margin-right: 10px;
+                    cursor: pointer;
+                    background-color: $accentcolor2;
+                    border-bottom: 10px solid $accentcolor4;
+                    color: $neutr1;
+                    border-radius: 10px;
+                    transition: 0.2s ease-in-out;
+                    height: 60px;
+                    border-bottom: 15px solid $accentcolor4;
+                    transform: translateY(-5px);
+                        &:hover{
+                        filter: brightness(1.5);
+                        height: 50px;
+                        background-color: $accentcolor4;
+                        border-bottom: 1px solid $accentcolor4;
+                        transform: translateY(0px);
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}
+.btnsDiv{
+display: flex;
+width: 100%;
+gap: 20px;
+}
+.View {
+position: fixed;
+left: 0px;
+top: 0px;
+width: 100%;
+height: 100%;
+background-color: rgba(6, 8, 19, 0.883);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 5;
+}
+.ViewDiv {
+width: 70%;
+height: 70%;
+border-top: 3px solid $secondary2;
+border-bottom: 3px solid $primary2;
+background-color: $primary1;
+display: flex;
+justify-content: space-around;
+align-items: center;
+flex-direction: column;
+padding: 40px;
+font-size: 25px;
+border-radius: 10px;
+color: $neutr1;
+    &.lightmode {
+    background-color: $Lsecondary1;
+    border-top: 2px solid $Lsecondary2;
+    border-bottom: 2px solid $Lprimary2;
+    color: $Lneutr4;
+    }
+    p {
+    font-weight: 300;
+    }
+    .desctxt {
+    height: 200px;
+    word-break:break-all;
+    overflow-y: scroll;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: rgba(2, 6, 39, 0.183);
+        &.lightmode {
+        background-color: $Lbackgroundcolor;
+            &::-webkit-scrollbar {
+            width: 10px;
+            background-color: $Lprimary2;
+            }
+            &::-webkit-scrollbar-thumb {
+            border-radius: 3px;
+            background-color: $Lneutr2;
+            }
+        }
+        &::-webkit-scrollbar {
+        width: 10px;
+        background-color: $primary2;
+        }
+        &::-webkit-scrollbar-thumb {
+        border-radius: 3px;
+        background-color: $neutr2;
+        }
+    }
+    button {
+    width: 100%;
+    height: 60px;
+    border: none;
+    background-color: $neutr2;
+    border-top: 2px solid $neutr1;
+    border-bottom: 2px solid $neutr4;
+    color: $neutr3;
+    border-radius: 5px;
+    outline: none;
+    padding-left: 15px;
+    padding-right: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.11s ease-in-out;
+    font-size: 20px;
+    font-weight: 300;
+    font-family: $fontfamilysystem;
+        &:active {
+        background-color: $neutr5;
+        border-top: 15px solid $neutr4;
+        border-bottom: 2px solid $neutr4;
+        color: $neutr1;
+        }
+    }  
+}
+.hide {
+display: none;
+}
+
+
+

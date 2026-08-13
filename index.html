@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Hub</title>
+    <link rel="icon" href="./images/tabicon.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    
+    <header class="header">
+        <img src="./images/images.png" id="logo">
+        <nav>
+            <button class="alinkbtns activeheader" onclick="Home()">Home</button>
+            <button class="alinkbtns">Events</button>
+            <button class="alinkbtns" onclick="AddEvent()">Add Event</button>
+            <button class="alinkbtns">Favorites</button>
+        </nav>
+        <div class="searchinput">
+            <input type="search" placeholder="Search..." class="search SearchInp">
+            <i class="fa fa-search Searchbtn"></i>
+        </div>
+        <div class="lightdarkbtn">
+            <i class="fa fa-adjust vaxo"></i>
+        </div>
+    </header>
+
+    <div class="formashuashidzma formahide">
+        <div class="forma">
+            <h1>Add Event</h1>
+            <input type="text" placeholder="EventName..." id="EventName">
+            <input type="text" placeholder="Organizer..." id="Organizer">
+            <input type="date" placeholder="Date..." id="Date">
+            <input type="number" placeholder="Time..." id="Time">
+            <input type="text" placeholder="Location..." id="Location">
+            <select name="Category" id="Category" class="slct">
+                <option value="none">Category</option>
+                <option value="Music">Music</option>
+                <option value="Sport">Sport</option>
+                <option value="Education">Education</option>
+                <option value="Technology">Technology</option>
+                <option value="Business">Business</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="number" placeholder="Price..." id="Price">
+            <input type="number" placeholder="Available Seats..." id="AvailableSeats">
+            <textarea name="Description" placeholder="Description..." id="Description"></textarea>
+            <input type="text" placeholder="Img..." id="ImageURL">
+            <button onclick="addEvent()">Add Event</button>
+        </div>
+    </div>
+
+    <section>
+        <div class="cardContainer">
+            <div class="FiltersDiv">
+                <select class="CategoryFbtn samestylebtn">
+                        <option value="Category Filter">Category Filter</option>
+                        <option value="All" class="All">All</option>
+                        <option value="Music" class="Music">Music</option>
+                        <option value="Sport" class="Sport">Sport</option>
+                        <option value="Education" class="Education">Education</option>
+                        <option value="Technology" class="Technology">Technology</option>
+                        <option value="Business" class="Business">Business</option>
+                        <option value="Entertainment" class="Entertainment">Entertainment</option>
+                        <option value="Other" class="Other">Other</option>
+                </select>         
+                <select class="PriceFbtn samestylebtn">
+                        <option value="Price Filter">Price Filter</option>
+                        <option value="AllPrice" class="AllPrice">All</option>
+                        <option value="Free" class="Free">Free</option>
+                        <option value="Under20" class="Under20">Under $20</option>
+                        <option value="P2050" class="P2050">$20-$50</option>
+                        <option value="P50" class="P50">$50+ </option>
+                </select>           
+                <select class="StatusFbtn samestylebtn">
+                        <option value="Status Filter">Status Filter</option>
+                        <option value="AllStatus" class="AllStatus">All</option>
+                        <option value="Available" class="Available">Available</option>
+                        <option value="AlmostFull" class="AlmostFull">Almost Full</option>
+                        <option value="SoldOut" class="SoldOut">Sold Out</option>
+                </select>
+                <select class="DateFbtn samestylebtn">
+                        <option value="Date Filter">Date Filter</option>
+                        <option value="AllEvents" class="AllEvents">All Events</option>
+                        <option value="Today" class="Today">Today</option>
+                        <option value="Week" class="Week">This Week</option>
+                        <option value="Month" class="Month">This Month</option>
+                </select>
+                <select class="Sortbtn samestylebtn">
+                        <option value="Sort">Sort</option>
+                        <option value="PLow-high" class="PLow-high">Price: Low → High</option>
+                        <option value="Phigh-low" class="Phigh-low">Price: High → Low</option>
+                        <option value="NA-Z" class="NA-Z">Name: A → Z</option>
+                        <option value="NZ-A" class="NZ-A">Name: Z → A</option>
+                        <option value="SMost-Least" class="SMost-Least">Seats: Most → Least</option>
+                </select>
+                <button class="ResetBtn samestylebtn">Reset</button>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="./index.js">
+    </script>
+</body>
+</html>

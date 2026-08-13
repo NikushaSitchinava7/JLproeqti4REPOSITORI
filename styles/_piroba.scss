@@ -1,0 +1,756 @@
+
+
+
+// 🎫 პროექტი — Event Management Dashboard
+
+// შექმენით Event Management Dashboard, სადაც მომხმარებელს შეეძლება ღონისძიებების დამატება, ძებნა, ფილტრაცია, დეტალების ნახვა, რედაქტირება, წაშლა და მონაწილეების მართვა.
+
+// პროექტი უნდა იყოს სრულად ფუნქციური და Responsive.
+
+// ⸻
+
+// 1. Header
+
+// შექმენით Header, რომელშიც იქნება:
+
+// * საიტის ლოგო/სახელი — EventHub
+// * Home
+// * Events
+// * Add Event
+// * Favorites
+// * Search Icon/Input
+
+// Header უნდა იყოს Responsive.
+
+// ⸻
+
+// 2. Add Event Form
+
+// შექმენით ღონისძიების დასამატებელი ფორმა.
+
+// ფორმაში უნდა იყოს:
+
+// * Event Name
+// * Organizer
+// * Date
+// * Time
+// * Location
+// * Category
+// * Price
+// * Available Seats
+// * Description
+// * Image URL
+
+// Category-ის ვარიანტები:
+
+// * Music
+// * Sport
+// * Education
+// * Technology
+// * Business
+// * Entertainment
+// * Other
+
+// Status ავტომატურად განისაზღვროს:
+
+// * Available
+// * Almost Full
+// * Sold Out
+
+// ⸻
+
+// 3. Validation
+
+// ღონისძიება არ უნდა დაემატოს, თუ:
+
+// * Event Name ცარიელია
+// * Organizer ცარიელია
+// * Location ცარიელია
+// * Category არჩეული არ არის
+// * Price უარყოფითია
+// * Available Seats 0-ზე ნაკლებია
+// * Description 30 სიმბოლოზე ნაკლებია
+// * Event Name 3 სიმბოლოზე ნაკლებია
+
+// დამატებით:
+
+// Price
+
+// თუ ფასი არის 0, Card-ზე გამოჩნდეს:
+
+// FREE EVENT
+
+// Seats
+
+// თუ ადგილების რაოდენობა:
+
+// * 50-ზე მეტია → Available
+// * 1–50 → Almost Full
+// * 0 → Sold Out
+
+// ყველა validation error უნდა გამოჩნდეს შესაბამის Input-თან.
+
+// ⸻
+
+// 4. Events Section
+
+// ყველა ღონისძიება უნდა გამოჩნდეს Card-ის სახით.
+
+// Card-ზე გამოჩნდეს:
+
+// * Event Image
+// * Event Name
+// * Organizer
+// * Date
+// * Time
+// * Location
+// * Category
+// * Price
+// * Available Seats
+// * Status
+// * Favorite Button
+
+// და ღილაკები:
+
+// * View
+// * Edit
+// * Delete
+// * Book
+
+// ⸻
+
+// 5. Search
+
+// შექმენით Search Input.
+
+// Search-მა უნდა მოძებნოს ღონისძიებები:
+
+// * სახელის მიხედვით
+// * Organizer-ის მიხედვით
+// * Location-ის მიხედვით
+
+// მაგალითად:
+
+// თუ Search-ში ჩაიწერა:
+
+// music
+
+// უნდა გამოჩნდეს მხოლოდ შესაბამისი ღონისძიებები.
+
+// Search უნდა მუშაობდეს Filter-ებთან ერთად.
+
+// ⸻
+
+// 6. Category Filter
+
+// შექმენით Category Filter.
+
+// ფილტრაცია:
+
+// * All
+// * Music
+// * Sport
+// * Education
+// * Technology
+// * Business
+// * Entertainment
+// * Other
+
+// ⸻
+
+// 7. Price Filter
+
+// შექმენით Price Filter:
+
+// * All
+// * Free
+// * Under $20
+// * $20–$50
+// * $50+
+
+// ⸻
+
+// 8. Status Filter
+
+// შექმენით Status Filter:
+
+// * All
+// * Available
+// * Almost Full
+// * Sold Out
+
+// ⸻
+
+// 9. Date Filter
+
+// შექმენით Date Filter:
+
+// * All Events
+// * Today
+// * This Week
+// * This Month
+
+// ⸻
+
+// 10. Sort
+
+// შექმენით Sort ფუნქცია.
+
+// მომხმარებელს შეეძლოს დალაგება:
+
+// * Price: Low → High
+// * Price: High → Low
+// * Name: A → Z
+// * Name: Z → A
+// * Seats: Most → Least
+
+// Sort და Filter ერთმანეთთან ერთად უნდა მუშაობდეს.
+
+// ⸻
+
+// 11. Multiple Filters
+
+// ყველა Filter ერთდროულად უნდა მუშაობდეს.
+
+// მაგალითად:
+
+// Search: Tech
+
+// Category: Technology
+
+// Price: Under $20
+
+// Status: Available
+
+// Sort: Price Low → High
+
+// უნდა გამოჩნდეს მხოლოდ ის Events, რომლებიც ყველა პირობას აკმაყოფილებენ.
+
+// ⸻
+
+// 12. View Button
+
+// View ღილაკზე დაჭერისას გაიხსნას Modal.
+
+// Modal-ში სრულად გამოჩნდეს:
+
+// * დიდი ფოტო
+// * Event Name
+// * Organizer
+// * Date
+// * Time
+// * Location
+// * Category
+// * Price
+// * Seats
+// * Status
+// * Description
+
+// Modal-ს უნდა ჰქონდეს:
+
+// Close Button
+
+// და ასევე Modal-ის გარეთ დაჭერით უნდა შეიძლებოდეს დახურვა.
+
+// ⸻
+
+// 13. Edit Event
+
+// Edit ღილაკზე დაჭერისას:
+
+// ყველა არსებული ინფორმაცია გადავიდეს ფორმაში.
+
+// მომხმარებელმა შეძლოს:
+
+// * სახელის შეცვლა
+// * Organizer-ის შეცვლა
+// * თარიღის შეცვლა
+// * დროის შეცვლა
+// * Location-ის შეცვლა
+// * Category-ის შეცვლა
+// * Price-ის შეცვლა
+// * Seats-ის შეცვლა
+// * Description-ის შეცვლა
+// * Image URL-ის შეცვლა
+
+// Update-ის შემდეგ Card ავტომატურად განახლდეს.
+
+// ⸻
+
+// 14. Delete Event
+
+// Delete-ზე დაჭერისას გამოჩნდეს Confirm:
+
+// “Are you sure you want to delete this event?”
+
+// თუ მომხმარებელი დაადასტურებს:
+
+// → Event წაიშალოს.
+
+// თუ Cancel დააჭირა:
+
+// → არაფერი შეიცვალოს.
+
+// ⸻
+
+// 15. Book Event
+
+// Book ღილაკზე დაჭერისას მომხმარებელს შეეძლოს ადგილის დაჯავშნა.
+
+// მაგალითად:
+
+// Available Seats: 25
+
+// Book-ზე დაჭერის შემდეგ:
+
+// Available Seats: 24
+
+// თუ დარჩა:
+
+// 0 Seats
+
+// Status ავტომატურად გახდეს:
+
+// Sold Out
+
+// თუ ადგილები 1–50-ის ფარგლებშია:
+
+// Almost Full
+
+// ⸻
+
+// 16. Booking Quantity
+
+// Book ღილაკზე დაჭერისას გაიხსნას პატარა Modal.
+
+// მომხმარებელმა აირჩიოს:
+
+// How many seats?
+
+// მაგალითად:
+
+// 3
+
+// თუ ხელმისაწვდომია 5 ადგილი:
+
+// → დაჯავშნის შემდეგ დარჩეს 2.
+
+// თუ მომხმარებელი შეიყვანს უფრო დიდ რაოდენობას, გამოჩნდეს:
+
+// Not enough seats available.
+
+// ⸻
+
+// 17. Favorites
+
+// თითოეულ Card-ზე იყოს ❤️ ღილაკი.
+
+// ღილაკზე დაჭერისას:
+
+// ❤️ → ❤️ Active
+
+// ღონისძიება დაემატოს Favorites-ში.
+
+// მეორედ დაჭერისას წაიშალოს Favorites-იდან.
+
+// შექმენით ცალკე:
+
+// Favorites Section
+
+// სადაც გამოჩნდება მხოლოდ მომხმარებლის რჩეული Events.
+
+// თუ Favorites ცარიელია:
+
+// No Favorite Events
+
+// ⸻
+
+// 18. Favorite Counter
+
+// Header-ში გამოჩნდეს:
+
+// Favorites: 3
+
+// ღონისძიების დამატებისას Counter გაიზარდოს.
+
+// წაშლისას შემცირდეს.
+
+// ⸻
+
+// 19. Statistics Section
+
+// გვერდის ზედა ნაწილში შექმენით Statistics Cards.
+
+// უნდა გამოჩნდეს:
+
+// Total Events
+
+// მაგალითად:
+
+// 24
+
+// Available Events
+
+// 15
+
+// Sold Out
+
+// 5
+
+// Free Events
+
+// 4
+
+// Statistics ავტომატურად უნდა განახლდეს Event-ის დამატების, წაშლის, რედაქტირების ან Booking-ის შემდეგ.
+
+// ⸻
+
+// 20. Event Capacity
+
+// თითოეულ Card-ზე შექმენით Progress Bar.
+
+// მაგალითად:
+
+// Seats
+
+// 75 / 100
+
+// Progress Bar უნდა აჩვენებდეს რამდენი ადგილი არის დაკავებული.
+
+// თუ:
+
+// * 0–50% → ნორმალური
+// * 51–80% → Almost Full
+// * 81–100% → Full
+
+// Progress Bar უნდა განახლდეს Booking-ის შემდეგ.
+
+// ⸻
+
+// 21. Event Status Badge
+
+// Status-ის მიხედვით Badge შეიცვალოს:
+
+// 🟢 Available
+
+// 🟠 Almost Full
+
+// 🔴 Sold Out
+
+// Badge-ს ჰქონდეს განსხვავებული დიზაინი.
+
+// ⸻
+
+// 22. Rating System
+
+// თითოეულ ღონისძიებას ჰქონდეს Rating:
+
+// მაგალითად:
+
+// 4.7
+
+// Card-ზე გამოჩნდეს:
+
+// ⭐⭐⭐⭐⭐
+
+// თუ Rating არის:
+
+// * 4.5+ → ოქროსფერი Border
+// * 3–4.4 → ჩვეულებრივი Border
+// * 0–2.9 → სხვა ვიზუალური სტილი
+
+// ⸻
+
+// 23. Rating Filter
+
+// შექმენით დამატებითი Rating Filter:
+
+// * All
+// * 4+
+// * 3+
+// * 2+
+
+// მაგალითად:
+
+// Rating → 4+
+
+// უნდა გამოჩნდეს მხოლოდ 4 ან მეტი Rating-ის მქონე Events.
+
+// ⸻
+
+// 24. Empty State
+
+// თუ საერთოდ არცერთი Event არ არსებობს:
+
+// No Events Found
+
+// თუ Search-ის შედეგად არაფერი მოიძებნა:
+
+// No Events Match Your Search
+
+// თუ Filter-ის შედეგად არაფერი დარჩა:
+
+// No Events Match Your Filters
+
+// ⸻
+
+// 25. Reset Button
+
+// შექმენით:
+
+// Reset Filters
+
+// ღილაკზე დაჭერისას:
+
+// * Search გასუფთავდეს
+// * Category დაბრუნდეს All-ზე
+// * Price დაბრუნდეს All-ზე
+// * Status დაბრუნდეს All-ზე
+// * Date დაბრუნდეს All-ზე
+// * Rating დაბრუნდეს All-ზე
+// * Sort დაბრუნდეს Default-ზე
+
+// და ყველა Event თავიდან გამოჩნდეს.
+
+// ⸻
+
+// 26. Dark Mode 🌙
+
+// შექმენით Dark / Light Mode.
+
+// ღილაკზე დაჭერისას:
+
+// ☀️ Light Mode
+
+// ან
+
+// 🌙 Dark Mode
+
+// მთელი საიტის დიზაინი უნდა შეიცვალოს.
+
+// გამოიყენეთ:
+
+// classList
+
+// ⸻
+
+// 27. Navigation
+
+// Header-ში Navigation-ის დაჭერისას შესაბამისი Section გამოჩნდეს.
+
+// მაგალითად:
+
+// Events → Events Section
+
+// Add Event → Add Event Section
+
+// Favorites → Favorites Section
+
+// ⸻
+
+// 28. Active Navigation
+
+// რომელ Section-შიც იმყოფება მომხმარებელი, შესაბამის Navigation Link-ს ჰქონდეს Active მდგომარეობა.
+
+// მაგალითად:
+
+// Events
+
+// → განსხვავებული ფერი / Border / Background.
+
+// ⸻
+
+// 29. Card Hover Effects
+
+// თითოეულ Event Card-ზე გამოიყენეთ:
+
+// * Hover
+// * Transform
+// * Transition
+// * Box Shadow
+
+// მაგალითად Hover-ზე Card ოდნავ აიწიოს:
+
+// transform: translateY(-8px)
+
+// ⸻
+
+// 30. Responsive Design
+
+// საიტი სრულად უნდა მუშაობდეს:
+
+// Desktop
+
+// 4 Card ერთ Row-ში.
+
+// Tablet
+
+// 2 Card ერთ Row-ში.
+
+// Mobile
+
+// 1 Card ერთ Row-ში.
+
+// Navigation-იც Responsive უნდა იყოს.
+
+// ⸻
+
+// 31. CSS Requirements
+
+// CSS-ში აუცილებლად გამოიყენეთ:
+
+// ✓ Flexbox
+// ✓ CSS Grid
+// ✓ Hover Effects
+// ✓ Transition
+// ✓ Transform
+// ✓ Border Radius
+// ✓ Box Shadow
+// ✓ Media Queries
+// ✓ Position
+// ✓ Pseudo Classes
+// ✓ CSS Variables
+// ✓ gap
+// ✓ min-width / max-width
+
+// ⸻
+
+// 32. JavaScript Requirements
+
+// JavaScript-ში აუცილებლად გამოიყენეთ:
+
+// ✓ querySelector()
+// ✓ querySelectorAll()
+// ✓ addEventListener()
+// ✓ forEach()
+// ✓ filter()
+// ✓ find()
+// ✓ findIndex()
+// ✓ includes()
+// ✓ push()
+// ✓ splice()
+// ✓ if / else
+// ✓ switch
+// ✓ classList
+// ✓ preventDefault()
+// ✓ Functions
+// ✓ Arrays
+// ✓ Objects
+// ✓ sort()
+// ✓ map()
+// ✓ reduce()
+
+// ⸻
+
+// 33. დამატებითი ფუნქცია — Event Counter
+
+// შექმენით ტექსტი:
+
+// Showing 8 of 24 Events
+
+// Filter/Search-ის გამოყენებისას Counter ავტომატურად შეიცვალოს.
+
+// მაგალითად:
+
+// Showing 3 of 24 Events
+
+// ⸻
+
+// 34. დამატებითი ფუნქცია — Featured Events
+
+// შექმენით ცალკე:
+
+// ⭐ Featured Events
+
+// Featured გახდეს მხოლოდ ისეთი Event, რომელსაც აქვს:
+
+// Rating ≥ 4.5
+
+// Featured Events გამოჩნდეს გვერდის ზედა ნაწილში.
+
+// ⸻
+
+// 35. დამატებითი ფუნქცია — Free Events
+
+// შექმენით ცალკე ღილაკი:
+
+// Free Events
+
+// დაჭერისას გამოჩნდეს მხოლოდ:
+
+// Price === 0
+
+// მქონე ღონისძიებები.
+
+// ⸻
+
+// 36. დამატებითი ფუნქცია — Booking Message
+
+// Booking-ის შემდეგ გამოჩნდეს შეტყობინება:
+
+// Successfully booked 2 seats!
+
+// შეტყობინება რამდენიმე წამში ავტომატურად გაქრეს.
+
+// გამოიყენეთ:
+
+// setTimeout()
+
+// ⸻
+
+// 37. დამატებითი ფუნქცია — Delete Animation
+
+// Event-ის წაშლისას Card პირდაპირ არ გაქრეს.
+
+// ჯერ ჰქონდეს მცირე Animation, შემდეგ წაიშალოს.
+
+// ⸻
+
+// 38. დამატებითი ფუნქცია — Recently Added
+
+// შექმენით:
+
+// 🆕 Recently Added
+
+// ახალი დამატებული Events გამოჩნდეს ცალკე Section-ში.
+
+// ⸻
+
+// 39. დამატებითი ფუნქცია — Event Details Counter
+
+// View Modal-ში გამოჩნდეს:
+
+// Event Views: 12
+
+// ყოველ View-ზე Counter გაიზარდოს.
+
+// მაგალითად:
+
+// 12 → 13 → 14 → 15
+
+// ⸻
+
+// 40. საბოლოო მოთხოვნა
+
+// პროექტში მომხმარებელს უნდა შეეძლოს:
+
+// Create → Read → Update → Delete
+
+// ანუ სრულად უნდა მუშაობდეს CRUD სისტემა.
+
+// მომხმარებელს უნდა შეეძლოს:
+
+// * Event-ის დამატება
+// * Event-ის ნახვა
+// * Event-ის რედაქტირება
+// * Event-ის წაშლა
+// * Event-ის დაჯავშნა
+// * Search
+// * Filtering
+// * Sorting
+// * Favorites
+// * Dark Mode
+// * Statistics
+// * Rating
+// * Booking
+// * Responsive Design
